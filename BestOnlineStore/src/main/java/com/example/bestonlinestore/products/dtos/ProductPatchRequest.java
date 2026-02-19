@@ -1,6 +1,6 @@
 package com.example.bestonlinestore.products.dtos;
 
-public record ProductUpdateRequest(
+public record ProductPatchRequest(
         String name,
         int price,
         int weight,

@@ -1,6 +1,6 @@
 package com.example.bestonlinestore.users.dtos;
 
-public record UserUpdateRequest(
+public record UserPatchRequest(
         String email,
         String username,
         String password

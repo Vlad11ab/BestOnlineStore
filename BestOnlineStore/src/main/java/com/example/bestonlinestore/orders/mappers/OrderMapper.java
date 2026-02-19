@@ -18,11 +18,12 @@ public class OrderMapper {
     }
 
     public OrderResponse toDto(Order order){
-
+        Long userId = (order.getUser() != null) ? order.getUser().getId() : null;
         return new OrderResponse(
                 order.getId(),
                 order.getAmount(),
-                order.getShippingAddres()
+                order.getShippingAddres(),
+                userId
         );
     }
 }

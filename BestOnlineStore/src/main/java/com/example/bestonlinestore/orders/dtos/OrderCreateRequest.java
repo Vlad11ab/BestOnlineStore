@@ -6,6 +6,9 @@ import jakarta.validation.constraints.NotNull;
 public record OrderCreateRequest(
 
         @NotNull
+        Long userId,
+
+        @NotNull
         int amount,
 
         @NotBlank

@@ -1,9 +1,9 @@
 package com.example.bestonlinestore.orders.dtos;
 
 
-public record OrderUpdateRequest(
-        int customerId,
-        int ammount,
+public record OrderPatchRequest(
+        Long userId,
+        int amount,
         String shippingAddres
 
 ){}

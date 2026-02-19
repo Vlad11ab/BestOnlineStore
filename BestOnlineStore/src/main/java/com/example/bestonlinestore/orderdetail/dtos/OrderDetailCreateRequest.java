@@ -8,6 +8,8 @@ public record OrderDetailCreateRequest(
         float price,
 
         @NotNull
-        int quantity
+        int quantity,
 
+        @NotNull
+        Long orderId
 ){}

@@ -21,7 +21,8 @@ public class OrderDetailQueryServiceImpl implements OrderDetailQueryService {
         this.orderDetailRepository = orderDetailRepository;
         this.orderDetailMapper = orderDetailMapper;
 
-        this.getAllOrderDetails();
+//        this.getAllOrderDetails();
+//        this.getOrderDetailById(1L);
     }
 
     @Override
