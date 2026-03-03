@@ -200,7 +200,7 @@ public class ConfigApp {
         );
 
         OrderResponse created = orderCommandService.create(req);
-        System.out.println("Created: " + created + " cu user-ul: " + created.userId());
+        System.out.println("Created: " + created);
     }
 
     public void testPatchOrder(){
@@ -211,7 +211,7 @@ public class ConfigApp {
         );
 
         OrderResponse patched = orderCommandService.patch(251L, req);
-        System.out.println("Patched: " + patched + " cu user-ul: " + patched.userId());
+        System.out.println("Patched: " + patched);
     }
 
     public void testDeleteOrder(){
@@ -227,7 +227,7 @@ public class ConfigApp {
         );
 
         OrderDetailResponse created = orderDetailCommandService.create(req);
-        System.out.println("Created: " + created + " cu order-ul: " + created.orderId());
+        System.out.println("Created: " + created);
 
     }
 
@@ -239,7 +239,7 @@ public class ConfigApp {
         );
 
         OrderDetailResponse patched = orderDetailCommandService.patch(251L, req);
-        System.out.println("Patched: " + patched + " cu order-ul: " + patched.orderId());
+        System.out.println("Patched: " + patched);
     }
 
     public void testDeleteOrderDetail(){
@@ -247,4 +247,5 @@ public class ConfigApp {
         orderDetailCommandService.delete(10L);
     }
 
+    //trebuia sa fac ceva si cu product la orderdetail?
 }

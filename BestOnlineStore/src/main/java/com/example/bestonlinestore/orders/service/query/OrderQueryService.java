@@ -8,4 +8,5 @@ public interface OrderQueryService {
 
     List<OrderResponse> getAllOrders();
     OrderResponse getOrderById(Long orderId);
+
 }

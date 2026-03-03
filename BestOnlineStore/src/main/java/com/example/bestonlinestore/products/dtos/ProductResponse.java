@@ -4,8 +4,8 @@ package com.example.bestonlinestore.products.dtos;
 public record ProductResponse(
         Long id,
         String name,
-        int price,
-        int weight,
+        Integer price,
+        Integer weight,
         String category,
-        int stock
+        Integer stock
 ){}

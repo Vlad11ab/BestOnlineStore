@@ -2,6 +2,7 @@ package com.example.bestonlinestore.users.service.command.impl;
 
 import com.example.bestonlinestore.users.dtos.UserCreateRequest;
 import com.example.bestonlinestore.users.dtos.UserPatchRequest;
+import com.example.bestonlinestore.users.dtos.UserPutRequest;
 import com.example.bestonlinestore.users.dtos.UserResponse;
 import com.example.bestonlinestore.users.exceptions.UserNotFoundException;
 import com.example.bestonlinestore.users.mappers.UserMapper;
@@ -37,9 +38,30 @@ public class UserCommandServiceImpl implements UserCommandService {
         User user = userRepository.findById(userId)
                 .orElseThrow(()-> new UserNotFoundException(userId));
 
-        user.setEmail("updatedEmail@update.com");
-        user.setUsername("UpdatedUsername");
-        user.setPassword("UpdatedPassword");
+        if(req.email()!=null && !req.email().isBlank()){
+            user.setEmail(req.email());
+        }
+        if(req.username()!=null && !req.username().isBlank()){
+            user.setUsername(req.username());
+        }
+        if(req.password()!=null && !req.password().isBlank()){
+            user.setPassword(req.password());
+        }
+
+
+        return userMapper.toDto(user);
+    }
+
+    @Override
+    @Transactional
+    public UserResponse update(Long userId, UserPutRequest req) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(()-> new UserNotFoundException(userId));
+
+        user.setFullName(req.fullName());
+        user.setEmail(req.email());
+        user.setUsername(req.username());
+        user.setPassword(req.password());
 
         return userMapper.toDto(user);
     }

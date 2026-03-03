@@ -2,6 +2,7 @@ package com.example.bestonlinestore.orders.service.command.impl;
 
 import com.example.bestonlinestore.orders.dtos.OrderCreateRequest;
 import com.example.bestonlinestore.orders.dtos.OrderPatchRequest;
+import com.example.bestonlinestore.orders.dtos.OrderPutRequest;
 import com.example.bestonlinestore.orders.dtos.OrderResponse;
 import com.example.bestonlinestore.orders.exceptions.OrderNotFoundException;
 import com.example.bestonlinestore.orders.mappers.OrderMapper;
@@ -13,8 +14,6 @@ import com.example.bestonlinestore.users.model.User;
 import com.example.bestonlinestore.users.repository.UserRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
-import static java.sql.Types.NULL;
 
 @Component
 public class OrderCommandServiceImpl implements OrderCommandService {
@@ -31,15 +30,16 @@ public class OrderCommandServiceImpl implements OrderCommandService {
 
     @Override
     @Transactional
-    public OrderResponse create(OrderCreateRequest req) { // sa dau save dupa conditie ?
-        Order savedOrder = orderRepository.save(orderMapper.toEntity(req));
+    public OrderResponse create(OrderCreateRequest req) {
+        Order order = orderMapper.toEntity(req);
 
         if(req.userId() != null){
             User user = userRepository.findById(req.userId())
                     .orElseThrow(()->new UserNotFoundException(req.userId()));
-            savedOrder.setUser(user);
+            order.setUser(user);
         }
 
+        Order savedOrder = orderRepository.save(order);
         return orderMapper.toDto(savedOrder);
     }
 
@@ -49,15 +49,33 @@ public class OrderCommandServiceImpl implements OrderCommandService {
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(()->new OrderNotFoundException(orderId));
 
-        if(req.amount() != NULL){
-            order.setAmount(3000);
+        if(req.amount() != null){
+            order.setAmount(req.amount());
         }
-        if(req.shippingAddres() != null){
-            order.setShippingAddres("patched");
+        if(req.shippingAddress() != null){
+            order.setShippingAddress(req.shippingAddress());
         }
-        if(req.userId() != NULL){
-            User user = userRepository.findById((long) req.userId())
-                            .orElseThrow(()-> new UserNotFoundException((long) req.userId()));
+        if(req.userId() != null){
+            User user = userRepository.findById(req.userId())
+                            .orElseThrow(()-> new UserNotFoundException(req.userId()));
+            order.setUser(user);
+        }
+
+        return orderMapper.toDto(order);
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse update(Long orderId, OrderPutRequest req) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        order.setAmount(req.amount());
+        order.setShippingAddress(req.shippingAddress());
+
+        if (req.userId() != null) {
+            User user = userRepository.findById(req.userId())
+                    .orElseThrow(() -> new UserNotFoundException(req.userId()));
             order.setUser(user);
         }
 

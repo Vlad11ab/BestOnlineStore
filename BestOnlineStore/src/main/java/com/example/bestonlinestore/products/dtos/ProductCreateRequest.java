@@ -9,14 +9,14 @@ public record ProductCreateRequest(
         String name,
 
         @NotNull
-        int price,
+        Integer price,
 
         @NotNull
-        int weight,
+        Integer weight,
 
         @NotBlank
         String category,
 
         @NotNull
-        int stock
+        Integer stock
 ){}

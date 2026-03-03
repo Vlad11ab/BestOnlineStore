@@ -4,14 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record OrderCreateRequest(
-
         @NotNull
         Long userId,
-
         @NotNull
-        int amount,
-
+        Integer amount,
         @NotBlank
-        String shippingAddres
+        String shippingAddress
 
 ){}

@@ -1,10 +1,12 @@
 package com.example.bestonlinestore.products.model;
 
 import com.example.bestonlinestore.orderdetail.model.OrderDetail;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.springframework.jmx.export.annotation.ManagedResource;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -29,6 +31,7 @@ public class Product {
             orphanRemoval = true,
             fetch = FetchType.LAZY
     )
+    @JsonManagedReference
     Set<OrderDetail> orderdetails = new HashSet<>();
 
     @Column(name = "product_name")
@@ -37,11 +40,11 @@ public class Product {
 
     @Column(name = "price")
     @NotNull
-    private int price;
+    private Integer price;
 
     @Column(name = "weight")
     @NotNull
-    private int weight;
+    private Integer weight;
 
     @Column(name = "category")
     @NotBlank
@@ -49,7 +52,7 @@ public class Product {
 
     @Column(name = "stock")
     @NotNull
-    private int stock;
+    private Integer stock;
 
     @Override
     public String toString() {

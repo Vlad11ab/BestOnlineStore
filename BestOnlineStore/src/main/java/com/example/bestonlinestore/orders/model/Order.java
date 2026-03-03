@@ -3,10 +3,13 @@ package com.example.bestonlinestore.orders.model;
 
 import com.example.bestonlinestore.orderdetail.model.OrderDetail;
 import com.example.bestonlinestore.users.model.User;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.springframework.jmx.export.annotation.ManagedResource;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -33,19 +36,21 @@ public class Order {
             orphanRemoval = true,
             fetch = FetchType.LAZY
     )
+    @JsonManagedReference
     Set<OrderDetail> orderdetails = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @JsonBackReference
     private User user;
 
     @Column(name = "amount")
     @NotNull
-    private int amount;
+    private Integer amount;
 
     @Column(name = "shipping_address")
     @NotBlank
-    private String shippingAddres;
+    private String shippingAddress;
 
 
     public void addOrderDetails(OrderDetail orderDetail){
@@ -63,12 +68,12 @@ public class Order {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Order order = (Order) o;
-        return id == order.id && amount == order.amount && Objects.equals(user, order.user) && Objects.equals(shippingAddres, order.shippingAddres);
+        return id == order.id && amount == order.amount && Objects.equals(user, order.user) && Objects.equals(shippingAddress, order.shippingAddress);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, user, amount, shippingAddres);
+        return Objects.hash(id, user, amount, shippingAddress);
     }
 
     @Override
@@ -77,7 +82,7 @@ public class Order {
                 "ammount=" + amount +
                 ", id=" + id +
                 ", user=" + user +
-                ", shippingAddres='" + shippingAddres + '\'' + orderdetails+
+                ", shippingAddres='" + shippingAddress + '\'' + orderdetails+
                 '}';
     }
 }

@@ -2,6 +2,7 @@ package com.example.bestonlinestore.products.service.command.impl;
 
 import com.example.bestonlinestore.products.dtos.ProductCreateRequest;
 import com.example.bestonlinestore.products.dtos.ProductPatchRequest;
+import com.example.bestonlinestore.products.dtos.ProductPutRequest;
 import com.example.bestonlinestore.products.dtos.ProductResponse;
 import com.example.bestonlinestore.products.exceptions.ProductNotFoundException;
 import com.example.bestonlinestore.products.mappers.ProductMapper;
@@ -36,15 +37,41 @@ public class ProductCommandServiceImpl implements ProductCommandService {
         Product product = productRepository.findById(productId)
                 .orElseThrow(()-> new ProductNotFoundException(productId));
 
-        product.setName("patchedName");
-        product.setPrice(100);
-        product.setWeight(20);
-        product.setCategory("other");
-        product.setStock(10000);
+        if (req.name() != null && !req.name().isBlank()) {
+            product.setName(req.name());
+        }
+        if (req.price() != null) {
+            product.setPrice(req.price());
+        }
+        if (req.weight() != null) {
+            product.setWeight(req.weight());
+        }
+        if (req.category() != null && !req.category().isBlank()) {
+            product.setCategory(req.category());
+        }
+        if (req.stock() != null) {
+            product.setStock(req.stock());
+        }
 
         return productMapper.toDto(product);
 
     }
+
+    @Override
+    @Transactional
+    public ProductResponse update(Long productId, ProductPutRequest req) {
+            Product product = productRepository.findById(productId)
+                    .orElseThrow(()-> new ProductNotFoundException(productId));
+
+            product.setName(req.name());
+            product.setPrice(req.price());
+            product.setWeight(req.weight());
+            product.setCategory(req.category());
+            product.setStock(req.stock());
+
+            return productMapper.toDto(product);
+
+        }
 
     @Override
     @Transactional
@@ -57,3 +84,5 @@ public class ProductCommandServiceImpl implements ProductCommandService {
         return productMapper.toDto(product);
     }
 }
+
+//todo: controllere pe fiecare
