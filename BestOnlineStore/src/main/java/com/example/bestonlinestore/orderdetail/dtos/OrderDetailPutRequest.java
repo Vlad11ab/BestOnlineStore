@@ -1,5 +1,12 @@
 package com.example.bestonlinestore.orderdetail.dtos;
 
-public record OrderDetailPutRequest(
+import jakarta.validation.constraints.NotNull;
 
+public record OrderDetailPutRequest(
+        @NotNull
+        Double price,
+        @NotNull
+        Integer quantity,
+        @NotNull
+        Long orderId
 ){}

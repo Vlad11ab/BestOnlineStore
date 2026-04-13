@@ -2,6 +2,6 @@ package com.example.bestonlinestore.orderdetail.dtos;
 
 public record OrderDetailResponse(
         Long id,
-        float price,
+        Double price,
         Integer quantity
 ){}

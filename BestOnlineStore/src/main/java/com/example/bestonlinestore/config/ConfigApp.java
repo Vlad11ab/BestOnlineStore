@@ -221,7 +221,7 @@ public class ConfigApp {
 
     public void testCreateOrderDetail(){
         OrderDetailCreateRequest req = new OrderDetailCreateRequest(
-                200,
+                200.0,
                 300,
                 5L
         );
@@ -233,7 +233,7 @@ public class ConfigApp {
 
     public void testPatchOrderDetail(){
         OrderDetailPatchRequest req = new OrderDetailPatchRequest(
-                600,
+                600.0,
                 5454,
                 6L
         );

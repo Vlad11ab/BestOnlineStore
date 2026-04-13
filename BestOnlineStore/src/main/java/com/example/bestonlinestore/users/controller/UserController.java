@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/online-store")
+@RequestMapping("/api/v1/online-store/users")
 @Slf4j
 public class UserController {
 
@@ -27,33 +27,39 @@ public class UserController {
         this.userQueryService = userQueryService;
     }
 
-    @GetMapping("/users/all")
+    @GetMapping
     public ResponseEntity<List<UserResponse>> getAll(){
         log.info("HTTP GET /api/v1/online-store/users/all");
         return ResponseEntity.status(HttpStatus.OK).body(userQueryService.getAllUsers());
     }
 
-    @PatchMapping("/users/edit/patch/{userId}")
+    @GetMapping("/{userId}")
+    public ResponseEntity<UserResponse> getById(@PathVariable Long userId){
+        log.info("HTTP GET BY ID /api/v1/online-store/users/{}", userId);
+        return ResponseEntity.status(HttpStatus.OK).body(userQueryService.getUserById(userId));
+    }
+
+    @PatchMapping("/{userId}")
     public ResponseEntity<UserResponse> patch (@PathVariable Long userId, @Valid @RequestBody UserPatchRequest patched){
-        log.info("HTTP PATCH /api/v1/online-store/users/edit/patch/{}", userId);
+        log.info("HTTP PATCH /api/v1/online-store/users/{}", userId);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(userCommandService.patch(userId, patched));
     }
 
-    @PostMapping("/users/add")
+    @PostMapping("/add")
     public ResponseEntity<UserResponse> add(@Valid @RequestBody UserCreateRequest user){
         log.info("HTTP POST /api/v1/users/add");
         return ResponseEntity.status(HttpStatus.CREATED).body(userCommandService.create(user));
     }
 
-    @PutMapping("/users/edit/update/{userId}")
+    @PutMapping("/{userId}")
     public ResponseEntity<UserResponse> update (@PathVariable Long userId, @Valid @RequestBody UserPutRequest updated){
-        log.info("HTTP PUT /api/v1/online-store/users/edit/update/{}", userId);
+        log.info("HTTP PUT /api/v1/online-store/users/{}", userId);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(userCommandService.update(userId, updated));
     }
 
-    @DeleteMapping("/users/{userId}")
+    @DeleteMapping("/{userId}")
     public ResponseEntity<Void> delete (@PathVariable Long userId){
-        log.info("HTTP DELETE /api/v1/online-store/{}", userId);
+        log.info("HTTP DELETE /api/v1/online-store/users{}", userId);
         userCommandService.delete(userId);
         return ResponseEntity.noContent().build();
     }

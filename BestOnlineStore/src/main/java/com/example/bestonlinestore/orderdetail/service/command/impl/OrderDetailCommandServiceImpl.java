@@ -2,6 +2,7 @@ package com.example.bestonlinestore.orderdetail.service.command.impl;
 
 import com.example.bestonlinestore.orderdetail.dtos.OrderDetailCreateRequest;
 import com.example.bestonlinestore.orderdetail.dtos.OrderDetailPatchRequest;
+import com.example.bestonlinestore.orderdetail.dtos.OrderDetailPutRequest;
 import com.example.bestonlinestore.orderdetail.dtos.OrderDetailResponse;
 import com.example.bestonlinestore.orderdetail.exceptions.OrderDetailNotFoundException;
 import com.example.bestonlinestore.orderdetail.mappers.OrderDetailMapper;
@@ -51,15 +52,33 @@ public class OrderDetailCommandServiceImpl implements OrderDetailCommandService 
         OrderDetail orderDetail = orderDetailRepository.findById(orderDetailId)
                 .orElseThrow(()->new OrderDetailNotFoundException(orderDetailId));
 
-        if(req.price() != NULL){
-            orderDetail.setPrice(454545);
+        if(req.price() != null){
+            orderDetail.setPrice(req.price());
         }
-        if(req.quantity() != NULL){
-            orderDetail.setQuantity(3535);
+        if(req.quantity() != null){
+            orderDetail.setQuantity(req.quantity());
         }
         if(req.orderId() != null){
             Order order = orderRepository.findById(req.orderId())
-                    .orElseThrow(()->new OrderDetailNotFoundException(req.orderId()));
+                    .orElseThrow(()->new OrderNotFoundException(req.orderId()));
+            orderDetail.setOrder(order);
+        }
+
+        return orderDetailMapper.toDto(orderDetail);
+    }
+
+    @Override
+    @Transactional
+    public OrderDetailResponse update(Long orderDetailId, OrderDetailPutRequest req) {
+        OrderDetail orderDetail = orderDetailRepository.findById(orderDetailId)
+                .orElseThrow(()->new OrderDetailNotFoundException(orderDetailId));
+
+        orderDetail.setPrice(req.price());
+        orderDetail.setQuantity(req.quantity());
+
+        if(req.orderId() != null){
+            Order order = orderRepository.findById(req.orderId())
+                    .orElseThrow(()->new OrderNotFoundException(req.orderId()));
             orderDetail.setOrder(order);
         }
 

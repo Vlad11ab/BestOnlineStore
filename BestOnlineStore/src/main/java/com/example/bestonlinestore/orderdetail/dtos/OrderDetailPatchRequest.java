@@ -1,8 +1,7 @@
 package com.example.bestonlinestore.orderdetail.dtos;
 
 public record OrderDetailPatchRequest(
-        float price,
+        Double price,
         Integer quantity,
         Long orderId
-
 ){}

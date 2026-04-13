@@ -34,7 +34,7 @@ public class OrderDetail {
 
     @Column(name = "price")
     @NotNull
-    private float price;
+    private Double price;
 
     @Column(name = "quantity")
     @NotNull
@@ -54,7 +54,7 @@ public class OrderDetail {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         OrderDetail that = (OrderDetail) o;
-        return id == that.id && Float.compare(price, that.price) == 0 && quantity == that.quantity && Objects.equals(order, that.order) && Objects.equals(product, that.product);
+        return id == that.id && Double.compare(price, that.price) == 0 && quantity == that.quantity && Objects.equals(order, that.order) && Objects.equals(product, that.product);
     }
 
     @Override

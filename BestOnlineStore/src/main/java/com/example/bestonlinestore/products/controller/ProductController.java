@@ -16,7 +16,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("api/v1/online-store")
+@RequestMapping("api/v1/online-store/products")
 public class ProductController {
 
     private ProductCommandService productCommandService;
@@ -27,31 +27,37 @@ public class ProductController {
         this.productQueryService = productQueryService;
     }
 
-    @GetMapping("/products/all")
+    @GetMapping
     public ResponseEntity<List<ProductResponse>> getAll(){
         log.info("HTTP GET /api/v1/online-store/products/all");
         return ResponseEntity.status(HttpStatus.OK).body(productQueryService.getAllProducts());
     }
 
-    @PostMapping("/products/add")
+    @GetMapping("/{productId}")
+    public ResponseEntity<ProductResponse> getById(@PathVariable Long productId) {
+        log.info("HTTP GET BY ID /api/v1/online-store/products/{}", productId);
+        return ResponseEntity.status(HttpStatus.OK).body(productQueryService.getProductById(productId));
+    }
+
+    @PostMapping("/add")
     public ResponseEntity<ProductResponse> add(@Valid @RequestBody ProductCreateRequest product) {
         log.info("HTTP POST /api/v1/online-store/products/add");
         return ResponseEntity.status(HttpStatus.CREATED).body(productCommandService.create(product));
     }
 
-    @PatchMapping("/products/edit/patch/{productId}")
+    @PatchMapping("/{productId}")
     public ResponseEntity<ProductResponse> patch(@PathVariable Long productId, @Valid @RequestBody ProductPatchRequest patched) {
-        log.info("HTTP PATCH /api/v1/online-store/products/edit/patch/{}", productId);
+        log.info("HTTP PATCH /api/v1/online-store/products/{}", productId);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(productCommandService.patch(productId, patched));
     }
 
-    @PutMapping("/products/edit/update/{productId}")
+    @PutMapping("/{productId}")
     public ResponseEntity<ProductResponse> update(@PathVariable Long productId, @Valid @RequestBody ProductPutRequest updated) {
-        log.info("HTTP PUT /api/v1/online-store/products/edit/update/{}", productId);
+        log.info("HTTP PUT /api/v1/online-store/products/{}", productId);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(productCommandService.update(productId, updated));
     }
 
-    @DeleteMapping("/products/{productId}")
+    @DeleteMapping("/{productId}")
     public ResponseEntity<Void> delete(@PathVariable Long productId) {
         log.info("HTTP DELETE /api/v1/online-store/products/{}", productId);
         productCommandService.delete(productId);
